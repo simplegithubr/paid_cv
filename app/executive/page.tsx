@@ -83,9 +83,32 @@ function PaymentChecker({ onPaidStatusChange }: { onPaidStatusChange: (isPaid: b
   const searchParams = useSearchParams();
 
   useEffect(() => {
+    // Check old ?paid=true system (for manual links)
     const paidParam = searchParams.get('paid');
     if (paidParam === 'true') {
       onPaidStatusChange(true);
+      return;
+    }
+
+    // Check new token system (automated payment)
+    const token = searchParams.get('token');
+    if (token) {
+      // Verify token in localStorage
+      try {
+        const transactions = JSON.parse(localStorage.getItem('cv_transactions') || '[]');
+        const validTransaction = transactions.find((t: any) =>
+          t.token === token && t.package === 'executive'
+        );
+
+        if (validTransaction) {
+          onPaidStatusChange(true);
+
+          // Optional: Log access for analytics
+          console.log('Access granted via token:', token);
+        }
+      } catch (error) {
+        console.error('Token verification error:', error);
+      }
     }
   }, [searchParams, onPaidStatusChange]);
 
@@ -230,7 +253,7 @@ function ExecutiveCVMakerContent() {
                 You can preview and customize your CV with the color picker, but payment is required to download as PDF.
               </p>
               <a
-                href="/checkout/executive"
+                href="/payment/executive"
                 className="inline-block bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:from-purple-700 hover:via-pink-700 hover:to-blue-700 transition-all shadow-md hover:shadow-lg"
               >
                 🛒 Buy Now - Rs 600

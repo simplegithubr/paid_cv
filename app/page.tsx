@@ -202,7 +202,7 @@ export default function Home() {
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
-                      router.push('/checkout/professional');
+                      router.push('/payment/professional');
                     }}
                     className="block w-full text-center px-6 py-3 bg-gradient-to-r from-green-600 to-green-700 text-white rounded-xl hover:from-green-700 hover:to-green-800 font-bold text-sm transition-all duration-300 shadow-lg hover:shadow-green-500/50 transform hover:scale-105"
                   >
@@ -297,7 +297,7 @@ export default function Home() {
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
-                      router.push('/checkout/executive');
+                      router.push('/payment/executive');
                     }}
                     className="block w-full text-center px-6 py-3 bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 text-white rounded-xl hover:from-purple-700 hover:via-pink-700 hover:to-blue-700 font-bold text-sm transition-all duration-300 shadow-lg hover:shadow-purple-500/50 transform hover:scale-105"
                   >

@@ -40,9 +40,32 @@ function PaymentChecker({ onPaidStatusChange }: { onPaidStatusChange: (isPaid: b
   const searchParams = useSearchParams();
 
   useEffect(() => {
+    // Check old ?paid=true system (for manual links)
     const paidParam = searchParams.get('paid');
     if (paidParam === 'true') {
       onPaidStatusChange(true);
+      return;
+    }
+
+    // Check new token system (automated payment)
+    const token = searchParams.get('token');
+    if (token) {
+      // Verify token in localStorage
+      try {
+        const transactions = JSON.parse(localStorage.getItem('cv_transactions') || '[]');
+        const validTransaction = transactions.find((t: any) =>
+          t.token === token && t.package === 'professional'
+        );
+
+        if (validTransaction) {
+          onPaidStatusChange(true);
+
+          // Optional: Log access for analytics
+          console.log('Access granted via token:', token);
+        }
+      } catch (error) {
+        console.error('Token verification error:', error);
+      }
     }
   }, [searchParams, onPaidStatusChange]);
 
@@ -193,7 +216,7 @@ function ProfessionalCVContent() {
                 You can preview and edit your CV, but payment is required to download as PDF.
               </p>
               <a
-                href="/checkout/professional"
+                href="/payment/professional"
                 className="inline-block bg-gradient-to-r from-green-600 to-green-700 text-white px-6 py-2 rounded-lg font-semibold hover:from-green-700 hover:to-green-800 transition-all shadow-md hover:shadow-lg"
               >
                 🛒 Buy Now - Rs 300
