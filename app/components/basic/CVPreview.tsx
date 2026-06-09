@@ -54,7 +54,7 @@ export default function CVPreview({ cvData }: CVPreviewProps) {
       </div>
 
       <div style={{ backgroundColor: '#ffffff', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)', borderRadius: '8px', overflow: 'hidden' }}>
-        <div ref={cvRef} style={{ backgroundColor: '#ffffff', padding: '32px', width: '794px', minHeight: '1123px', fontFamily: 'Arial, sans-serif' }}>
+        <div ref={cvRef} style={{ backgroundColor: '#ffffff', padding: '32px', width: '100%', maxWidth: '794px', minHeight: '1123px', fontFamily: 'Arial, sans-serif' }}>
           {/* Header */}
           <div style={{ borderBottom: '2px solid #1f2937', paddingBottom: '16px', marginBottom: '24px' }}>
             <h1 style={{ fontSize: '30px', fontWeight: 'bold', color: '#1f2937', marginBottom: '8px' }}>

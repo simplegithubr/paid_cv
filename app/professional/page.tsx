@@ -473,8 +473,10 @@ function ProfessionalCVContent() {
             <div
               id="cv-preview"
               style={{
-                width: '794px',
-                height: '1123px',
+                width: '100%',
+                maxWidth: '794px',
+                height: 'auto',
+                minHeight: '1123px',
                 fontFamily: 'Arial, sans-serif',
                 backgroundColor: '#ffffff',
                 boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)',

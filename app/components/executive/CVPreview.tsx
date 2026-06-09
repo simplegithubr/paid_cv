@@ -70,8 +70,10 @@ export default function CVPreview({ data, isPaid = false }: CVPreviewProps) {
         boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
         margin: '0 auto',
         overflow: 'hidden',
-        width: '794px',
-        height: '1123px',
+        width: '100%',
+        maxWidth: '794px',
+        height: 'auto',
+        minHeight: '1123px',
         fontFamily: 'Arial, sans-serif',
         position: 'relative'
       }}
