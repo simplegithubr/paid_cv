@@ -96,9 +96,9 @@ export default function ExecutivePaymentPage() {
                     <h3 className="font-bold text-lg">JazzCash</h3>
                     <span className="text-3xl">💳</span>
                   </div>
-                  <div className="text-3xl font-bold text-purple-600 mb-2">03XX-XXXXXXX</div>
+                  <div className="text-3xl font-bold text-purple-600 mb-2">03287099054</div>
                   <p className="text-sm text-gray-600">Send exactly <strong>Rs 600</strong></p>
-                  <p className="text-xs text-gray-500 mt-2">Account Title: [Your Name]</p>
+                  <p className="text-xs text-gray-500 mt-2">Account Title: Sagar Hussain</p>
                 </div>
 
                 <div className="bg-white rounded-xl p-5 border-2 border-purple-200">
@@ -106,9 +106,9 @@ export default function ExecutivePaymentPage() {
                     <h3 className="font-bold text-lg">EasyPaisa</h3>
                     <span className="text-3xl">💰</span>
                   </div>
-                  <div className="text-3xl font-bold text-purple-600 mb-2">03XX-XXXXXXX</div>
+                  <div className="text-3xl font-bold text-purple-600 mb-2">03287099054</div>
                   <p className="text-sm text-gray-600">Send exactly <strong>Rs 600</strong></p>
-                  <p className="text-xs text-gray-500 mt-2">Account Title: [Your Name]</p>
+                  <p className="text-xs text-gray-500 mt-2">Account Title: Sagar Hussain</p>
                 </div>
               </div>
 
